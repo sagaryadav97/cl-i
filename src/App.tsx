@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
-import AdvancedHero from './components/AdvancedHero';
-import { TechHubSection, AIGencySection, AcademySection, ProductHubSection } from './components/AdvancedSections';
-import AdvancedFooter from './components/AdvancedFooter';
+import OptimizedHero from './components/OptimizedHero';
+import {
+  TechHubContent,
+  AIGencyContent,
+  AcademyContent,
+  ProductHubContent,
+} from './components/ContentSections';
+import OptimizedFooter from './components/OptimizedFooter';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import './App.css';
 
@@ -9,17 +14,21 @@ function App() {
   const scrollProgress = useSmoothScroll();
 
   useEffect(() => {
-    document.documentElement.style.scrollBehavior = 'smooth';
+    // Performance optimization: reduce motion for low-end devices
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaQuery.matches) {
+      document.documentElement.style.setProperty('--animation-duration', '0.01s');
+    }
   }, []);
 
   return (
     <div className="app">
-      <AdvancedHero scrollProgress={scrollProgress} />
-      <TechHubSection />
-      <AIGencySection />
-      <AcademySection />
-      <ProductHubSection />
-      <AdvancedFooter />
+      <OptimizedHero scrollProgress={scrollProgress} />
+      <TechHubContent />
+      <AIGencyContent />
+      <AcademyContent />
+      <ProductHubContent />
+      <OptimizedFooter />
     </div>
   );
 }
