@@ -1,34 +1,46 @@
 import { useEffect } from 'react';
-import OptimizedHero from './components/OptimizedHero';
+import { MissionControlHero } from './components/MissionControlHero';
 import {
-  TechHubContent,
-  AIGencyContent,
-  AcademyContent,
-  ProductHubContent,
-} from './components/ContentSections';
-import OptimizedFooter from './components/OptimizedFooter';
-import { useSmoothScroll } from './hooks/useSmoothScroll';
+  TrackingSystemSection,
+  CommunicationsSection,
+  DataAnalyticsSection,
+  MissionControlFooter,
+} from './components/MissionControlSections';
 import './App.css';
 
 function App() {
-  const scrollProgress = useSmoothScroll();
-
   useEffect(() => {
-    // Performance optimization: reduce motion for low-end devices
+    // Smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Performance optimization for reduced motion
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) {
       document.documentElement.style.setProperty('--animation-duration', '0.01s');
     }
+
+    // Add mouse move parallax effect
+    const handleMouseMove = (e: MouseEvent) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      document.documentElement.style.setProperty('--mouse-x', `${x}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${y}px`);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, []);
 
   return (
-    <div className="app">
-      <OptimizedHero scrollProgress={scrollProgress} />
-      <TechHubContent />
-      <AIGencyContent />
-      <AcademyContent />
-      <ProductHubContent />
-      <OptimizedFooter />
+    <div className="mission-control-app">
+      <MissionControlHero />
+      <TrackingSystemSection />
+      <CommunicationsSection />
+      <DataAnalyticsSection />
+      <MissionControlFooter />
     </div>
   );
 }
